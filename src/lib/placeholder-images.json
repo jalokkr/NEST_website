@@ -1,0 +1,88 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-home",
+      "description": "A scenic view of a bridge in North East India, symbolizing connection and progress.",
+      "imageUrl": "https://picsum.photos/seed/hero-home/1920/1080",
+      "imageHint": "india landscape"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Traditional North Eastern Indian textiles.",
+      "imageUrl": "https://picsum.photos/seed/gallery-1/600/400",
+      "imageHint": "indian textiles"
+    },
+    {
+      "id": "gallery-2",
+      "description": "A scientist working in a modern laboratory.",
+      "imageUrl": "https://picsum.photos/seed/gallery-2/600/400",
+      "imageHint": "scientist laboratory"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Lush green bamboo forest.",
+      "imageUrl": "https://picsum.photos/seed/gallery-3/600/400",
+      "imageHint": "bamboo forest"
+    },
+    {
+      "id": "gallery-4",
+      "description": "A person holding a biodegradable plastic product.",
+      "imageUrl": "https://picsum.photos/seed/gallery-4/600/400",
+      "imageHint": "biodegradable product"
+    },
+    {
+      "id": "gallery-5",
+      "description": "Students engaged in a technology workshop.",
+      "imageUrl": "https://picsum.photos/seed/gallery-5/600/400",
+      "imageHint": "students workshop"
+    },
+    {
+      "id": "gallery-6",
+      "description": "A circuit board with a glowing CPU.",
+      "imageUrl": "https://picsum.photos/seed/gallery-6/600/400",
+      "imageHint": "circuit board"
+    },
+    {
+      "id": "gallery-7",
+      "description": "A vibrant cultural festival in a North Eastern state.",
+      "imageUrl": "https://picsum.photos/seed/gallery-7/600/400",
+      "imageHint": "indian festival"
+    },
+    {
+      "id": "gallery-8",
+      "description": "A drone flying over agricultural fields for monitoring.",
+      "imageUrl": "https://picsum.photos/seed/gallery-8/600/400",
+      "imageHint": "drone agriculture"
+    },
+    {
+      "id": "news-ai-healthcare",
+      "description": "Abstract image representing AI in medical diagnostics.",
+      "imageUrl": "https://picsum.photos/seed/news-ai/600/400",
+      "imageHint": "AI medical"
+    },
+    {
+      "id": "news-bamboo-eco",
+      "description": "Stylish and modern products made from bamboo.",
+      "imageUrl": "https://picsum.photos/seed/news-bamboo/600/400",
+      "imageHint": "bamboo products"
+    },
+    {
+      "id": "news-grassroots-solar",
+      "description": "A small-scale solar power installation in a rural village.",
+      "imageUrl": "https://picsum.photos/seed/news-solar/600/400",
+      "imageHint": "solar power"
+    },
+    {
+      "id": "news-waste-management",
+      "description": "A modern waste sorting and recycling facility.",
+      "imageUrl": "https://picsum.photos/seed/news-waste/600/400",
+      "imageHint": "waste recycling"
+    },
+    {
+      "id": "news-semiconductor-fab",
+      "description": "Interior of a semiconductor fabrication plant.",
+      "imageUrl": "https://picsum.photos/seed/news-fab/600/400",
+      "imageHint": "semiconductor factory"
+    }
+  ]
+}

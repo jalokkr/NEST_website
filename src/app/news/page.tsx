@@ -14,7 +14,7 @@ export const metadata = {
 export default function NewsPage() {
   return (
     <div className="bg-background">
-      <div className="container mx-auto px-4 py-16">
+      <div className="container py-16">
         <div className="text-center mb-12">
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
             Startup News Portal
@@ -29,14 +29,14 @@ export default function NewsPage() {
             const newsImage = PlaceHolderImages.find(img => img.id === article.imageId);
             return (
               <Link href={`/news/${article.slug}`} key={article.slug} className="group">
-                <Card className="overflow-hidden h-full flex flex-col transition-shadow duration-300 hover:shadow-xl">
+                <Card className="overflow-hidden h-full flex flex-col transition-shadow duration-200 hover:shadow-md">
                   {newsImage && (
                     <div className="relative h-56 w-full">
                       <Image
                         src={newsImage.imageUrl}
                         alt={newsImage.description}
                         fill
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
                         data-ai-hint={newsImage.imageHint}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />

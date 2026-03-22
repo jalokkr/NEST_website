@@ -12,7 +12,7 @@ export default function GalleryPage() {
 
   return (
     <div className="bg-background">
-      <div className="container mx-auto px-4 py-16">
+      <div className="container py-16">
         <div className="text-center mb-12">
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">
             Our Gallery
@@ -24,7 +24,7 @@ export default function GalleryPage() {
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {galleryImages.map((image) => (
-            <Card key={image.id} className="overflow-hidden group transition-shadow duration-300 hover:shadow-xl">
+            <Card key={image.id} className="overflow-hidden group transition-shadow duration-200 hover:shadow-md">
               <CardContent className="p-0">
                 <div className="aspect-w-3 aspect-h-2">
                   <div className="relative w-full h-64">
@@ -32,7 +32,7 @@ export default function GalleryPage() {
                       src={image.imageUrl}
                       alt={image.description}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
                       data-ai-hint={image.imageHint}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />

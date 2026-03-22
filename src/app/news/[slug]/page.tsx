@@ -44,8 +44,8 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
   const newsImage = PlaceHolderImages.find(img => img.id === article.imageId);
 
   return (
-    <article className="bg-background py-16 md:py-24">
-      <div className="container mx-auto px-4 max-w-4xl">
+    <article className="bg-background py-16">
+      <div className="container max-w-4xl">
         <header className="mb-12">
           <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
             <Badge variant="outline">{article.category}</Badge>

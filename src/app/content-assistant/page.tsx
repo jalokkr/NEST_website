@@ -76,7 +76,7 @@ export default function ContentAssistantPage() {
 
   return (
     <div className="bg-background">
-      <div className="container mx-auto px-4 py-16">
+      <div className="container py-16">
         <div className="text-center mb-12">
           <Wand2 className="mx-auto h-12 w-12 text-primary mb-4" />
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">

@@ -1,5 +1,8 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { ArrowRight, BrainCircuit, Cpu, Leaf, Lightbulb, Recycle, Rss, MapPin } from 'lucide-react';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -43,58 +46,143 @@ const coreComponents = [
 
 const latestNews = newsData.slice(0, 3);
 
+const heroImages = [
+  {
+    src: '/media/Chemical-Spraying-for-better-Efficacy_a5-750x420-DqE1eNGE-3b484ab3-4753-44b3-80a4-3100c32e5edf.png',
+    alt: 'Agricultural drone spraying over lush North-East landscape',
+  },
+  {
+    src: '/media/NEST_Innovation-ecc2479b-c03d-4a97-a0c8-466582fe9a33.png',
+    alt: 'Innovation showcase with technology and research from NESTech Hub',
+  },
+  {
+    src: '/media/IMG_3248-f903193f-956b-4c00-8188-e8c44bbfaf34.png',
+    alt: 'Students demonstrating technology projects at NESTech Hub',
+  },
+  {
+    src: '/media/image0052HKW-ac85ab7d-38ee-48b0-aa2d-c11dc574e947.png',
+    alt: 'Drone and digital monitoring over green hills in the North-East',
+  },
+  {
+    src: '/media/image006WMWV-629c485d-0df2-49ad-ad72-6c4a4eef5b01.png',
+    alt: 'Researchers and innovators presenting sustainable polymer solutions',
+  },
+];
+
 export default function Home() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-home');
+  const [activeHeroIndex, setActiveHeroIndex] = useState(0);
+
+  useEffect(() => {
+    if (heroImages.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setActiveHeroIndex((prev) => (prev + 1) % heroImages.length);
+    }, 9000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-[70vh] min-h-[600px] w-full">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover"
-            data-ai-hint={heroImage.imageHint}
-            priority
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center px-4">
-          <div className="mb-6">
+      <section className="relative min-h-[70vh] w-full overflow-hidden">
+        {/* Background using uploaded images with simple cross-fade rotation */}
+        <div className="absolute inset-0">
+          {heroImages.map((img, index) => (
             <Image
-              src="/media/NEST-removebg-preview.png"
-              alt="NESTech Hub Logo"
-              width={120}
-              height={120}
-              className="mx-auto drop-shadow-2xl"
+              key={img.src}
+              src={img.src}
+              alt={img.alt}
+              fill
+              priority={index === 0}
+              className={`object-cover transition-opacity duration-1000 ease-out ${
+                index === activeHeroIndex ? 'opacity-100' : 'opacity-0'
+              }`}
             />
-          </div>
-          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold drop-shadow-lg text-primary">
-            NESTech Hub
-          </h1>
-          <p className="mt-6 max-w-3xl text-xl md:text-2xl font-medium text-foreground/90">
-            Pioneering Progress in India's North East
-          </p>
-          <p className="mt-3 max-w-2xl text-base md:text-lg text-muted-foreground">
-            Fostering innovation in science and technology to build a sustainable and prosperous future.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-10">
-            <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg">
-              <Link href="#about">
-                Discover Our Mission <ArrowRight className="ml-2 size-5" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-2 shadow-lg">
-              <Link href="/north-east-india">
-                <MapPin className="mr-2 size-5" /> Explore the Region
-              </Link>
-            </Button>
+          ))}
+        </div>
+
+        {/* Strong but clean overlay for high-contrast hero */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0.55)] to-[rgba(0,0,0,0.65)]" />
+
+        <div className="relative z-10">
+          <div className="container">
+            <div className="grid min-h-[70vh] grid-cols-1 items-center justify-items-center py-12 md:py-16">
+              <div className="max-w-3xl text-center">
+                <div className="flex w-full items-center gap-4">
+                  <Image
+                    src="/media/NEST-removebg-preview.png"
+                    alt="NESTech Hub Logo"
+                    width={64}
+                    height={64}
+                    className="h-14 w-14 object-contain"
+                  />
+                  <div className="flex min-w-0 flex-1 flex-col items-center">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-200">
+                      North Eastern Science and Technology Cluster
+                    </p>
+                    <div className="mt-2 h-px w-full max-w-[520px] bg-white/35" />
+                  </div>
+                  <Image
+                    src="/media/iitg-logo.png"
+                    alt="IIT Guwahati Logo"
+                    width={64}
+                    height={64}
+                    className="h-14 w-14 object-contain"
+                  />
+                </div>
+
+                <h1 className="mt-8 font-headline text-[clamp(2.8rem,5.6vw,4.2rem)] font-black leading-[1.12] text-white">
+                  NESTech Hub
+                </h1>
+
+                <p className="mt-5 text-base font-medium leading-relaxed text-slate-100 md:text-lg">
+                  Driving Innovation Across India’s North-East Frontier
+                </p>
+
+                <p className="mt-4 max-w-2xl mx-auto text-sm leading-relaxed text-slate-200 md:text-base">
+                  Empowering breakthroughs in AI, space tech, and sustainable innovation—building the future from the
+                  Northeast.
+                </p>
+
+                <div className="mt-10 w-full max-w-3xl">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="flex justify-center sm:justify-start">
+                      <Button
+                        asChild
+                        size="lg"
+                        className="w-full rounded-md bg-primary px-8 text-primary-foreground hover:bg-primary/90 sm:w-auto"
+                      >
+                        <Link href="#about">
+                          Explore Innovation <ArrowRight className="ml-2 size-5" />
+                        </Link>
+                      </Button>
+                    </div>
+                    <div className="flex justify-center sm:justify-end">
+                      <Button
+                        asChild
+                        size="lg"
+                        variant="outline"
+                        className="w-full rounded-md border-slate-200 bg-transparent px-8 text-slate-100 hover:bg-slate-100/10 hover:text-white sm:w-auto"
+                      >
+                        <Link href="/north-east-india">
+                          <MapPin className="mr-2 size-5" />
+                          View Projects
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-10 border-t border-border pt-6 text-sm text-white">
+                  Focus areas: AI & semiconductors · Space tech · Grassroots innovation · Sustainable manufacturing
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16 bg-gradient-to-b from-secondary/30 to-background border-y border-border">
+      <section className="py-12 md:py-16 bg-secondary border-y border-border">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
             <h3 className="font-headline text-2xl md:text-3xl font-bold text-primary mb-6">Supported By</h3>
@@ -122,7 +210,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="py-16 md:py-24 bg-background">
+      <section id="about" className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
@@ -137,7 +225,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-gradient-to-b from-secondary/20 to-background">
+      <section className="py-16 md:py-24 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <Badge className="mb-4 bg-secondary/10 text-secondary border-secondary/20">Our Focus Areas</Badge>
@@ -165,7 +253,7 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-card">
         <div className="container mx-auto px-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-12 gap-4">
             <div>

@@ -17,8 +17,8 @@ export default function Page() {
   }
 
   return (
-    <main className="container mx-auto py-12 px-4">
-      <div className="mb-8 space-y-3">
+    <main className="container py-16">
+      <div className="mb-12 space-y-4">
         <h1 className="text-4xl md:text-5xl font-bold text-primary font-headline">North East India</h1>
         <p className="text-lg text-muted-foreground max-w-3xl">Discover the eight sister states - a tapestry of diverse tribes, ancient traditions, vibrant festivals, and rich cultural heritage that makes North East India truly unique.</p>
       </div>

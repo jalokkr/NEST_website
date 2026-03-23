@@ -75,3 +75,98 @@ export const newsData: NewsArticle[] = [
     ],
   },
 ];
+
+export type ApplicationStatus = 'pending' | 'approved' | 'rejected';
+export type ApplicantType = 'startup' | 'ngo' | 'individual';
+
+export interface ProjectApplication {
+  id: string;
+  applicantType: ApplicantType;
+  applicantName: string;
+  organization: string;
+  email: string;
+  phone: string;
+  state: string;
+  focusArea: 'AI & Semiconductor' | 'Grassroots Innovation' | 'Bamboo Development' | 'Waste Management';
+  projectTitle: string;
+  summary: string;
+  requestedSupport: string;
+  submittedAt: string;
+  status: ApplicationStatus;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  reviewNotes?: string;
+}
+
+export const applicationsData: ProjectApplication[] = [
+  {
+    id: 'APP-NE-001',
+    applicantType: 'startup',
+    applicantName: 'Ananya Das',
+    organization: 'Rural Data Labs',
+    email: 'ananya.das@example.org',
+    phone: '+91-98540-11223',
+    state: 'Assam',
+    focusArea: 'AI & Semiconductor',
+    projectTitle: 'Low-Cost Crop Disease Detection for Tea Gardens',
+    summary:
+      'A mobile-first AI model that helps field workers identify early-stage leaf diseases in tea crops with offline detection support.',
+    requestedSupport: 'Prototype grant, field validation partners, and cloud inference credits.',
+    submittedAt: '2026-03-04T10:30:00.000Z',
+    status: 'pending',
+  },
+  {
+    id: 'APP-NE-002',
+    applicantType: 'startup',
+    applicantName: 'Lalrinzuala Pachuau',
+    organization: 'Green Mizo Works',
+    email: 'lalrinzuala@example.org',
+    phone: '+91-70850-55221',
+    state: 'Mizoram',
+    focusArea: 'Bamboo Development',
+    projectTitle: 'Bamboo Composite Food Packaging for Local MSMEs',
+    summary:
+      'Developing moisture-resistant, biodegradable food trays using bamboo fiber to replace imported plastic containers.',
+    requestedSupport: 'Material testing lab access, product design mentorship, and pilot procurement support.',
+    submittedAt: '2026-03-09T14:05:00.000Z',
+    status: 'approved',
+    reviewedBy: 'Admin Team',
+    reviewedAt: '2026-03-12T09:45:00.000Z',
+    reviewNotes: 'Strong market fit and clear environmental impact. Approved for pilot stage.',
+  },
+  {
+    id: 'APP-NE-003',
+    applicantType: 'ngo',
+    applicantName: 'Khumanthem Rojit',
+    organization: 'Loktak Water Collective',
+    email: 'rojit.k@example.org',
+    phone: '+91-69093-33771',
+    state: 'Manipur',
+    focusArea: 'Waste Management',
+    projectTitle: 'Community Plastic Sorting Network for Lake Settlements',
+    summary:
+      'A route-optimized plastic collection and sorting initiative for floating communities near Loktak Lake.',
+    requestedSupport: 'IoT bin sensors, data dashboards, and district-level stakeholder facilitation.',
+    submittedAt: '2026-03-15T08:20:00.000Z',
+    status: 'pending',
+  },
+  {
+    id: 'APP-NE-004',
+    applicantType: 'individual',
+    applicantName: 'Tenzing Bhutia',
+    organization: 'Sikkim Microgrids',
+    email: 'tenzing.b@example.org',
+    phone: '+91-97330-44182',
+    state: 'Sikkim',
+    focusArea: 'Grassroots Innovation',
+    projectTitle: 'Village Energy Monitoring Kit for Mountain Hamlets',
+    summary:
+      'A rugged low-power monitoring kit to track battery health and optimize solar microgrid uptime in remote villages.',
+    requestedSupport: 'Electronics prototyping support and field deployment training.',
+    submittedAt: '2026-03-17T11:10:00.000Z',
+    status: 'rejected',
+    reviewedBy: 'Admin Team',
+    reviewedAt: '2026-03-19T16:55:00.000Z',
+    reviewNotes: 'Promising concept but current proposal lacks measurable deployment milestones.',
+  },
+];

@@ -107,11 +107,18 @@ export default function NEMapClient({ svg }: Props) {
 
   return (
     <div className="flex flex-col lg:flex-row gap-8 items-start">
-      <div ref={containerRef} className="w-full lg:w-2/3 max-w-3xl bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-lg shadow-lg" />
-      <Card className="w-full lg:w-1/3 min-w-[300px] bg-gradient-to-br from-card to-amber-50/30 border-2 border-primary/20">
+      <div
+        ref={containerRef}
+        className="w-full lg:w-2/3 max-w-3xl rounded-xl border border-amber-200/60 bg-gradient-to-br from-amber-50 to-orange-50 p-6 shadow-lg transition-shadow duration-300 hover:shadow-xl"
+      />
+      <Card className="w-full lg:w-1/3 min-w-[300px] bg-gradient-to-br from-card to-amber-50/30 border-2 border-primary/20 lift-card">
         <CardHeader className="space-y-3">
           <CardTitle className="text-2xl text-primary">{info ? info.name : "Explore North East India"}</CardTitle>
-          {info && <Badge className="w-fit bg-secondary text-secondary-foreground">Cultural Heritage</Badge>}
+          {info ? (
+            <Badge className="w-fit bg-secondary text-secondary-foreground">Cultural Heritage</Badge>
+          ) : (
+            <Badge variant="outline" className="w-fit">Select a state to view details</Badge>
+          )}
         </CardHeader>
         <CardContent className="space-y-4">
           {info ? (

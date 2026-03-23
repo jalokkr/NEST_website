@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight, BrainCircuit, Cpu, Leaf, Lightbulb, Recycle, Rss, MapPin } from 'lucide-react';
+import { ArrowRight, BrainCircuit, Cpu, Leaf, Lightbulb, Recycle, Rss, MapPin, Rocket, Users, FlaskConical } from 'lucide-react';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -67,6 +67,12 @@ const heroImages = [
     src: '/media/image006WMWV-629c485d-0df2-49ad-ad72-6c4a4eef5b01.png',
     alt: 'Researchers and innovators presenting sustainable polymer solutions',
   },
+];
+
+const impactStats = [
+  { label: 'Active Innovation Programs', value: '12+', icon: Rocket },
+  { label: 'Community Partners', value: '40+', icon: Users },
+  { label: 'Research Pilots', value: '28+', icon: FlaskConical },
 ];
 
 export default function Home() {
@@ -182,7 +188,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 bg-secondary border-y border-border">
+      <section className="border-y border-border bg-secondary py-12 md:py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
             <h3 className="font-headline text-2xl md:text-3xl font-bold text-primary mb-6">Supported By</h3>
@@ -210,7 +216,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="py-16 md:py-24 bg-card">
+      <section className="bg-grid-fade py-10 md:py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {impactStats.map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <Card
+                  key={stat.label}
+                  className={`lift-card border-border/70 bg-background/95 reveal-up ${
+                    index === 1 ? 'reveal-delay-1' : index === 2 ? 'reveal-delay-2' : ''
+                  }`}
+                >
+                  <CardContent className="flex items-center gap-3 p-5">
+                    <div className="rounded-lg bg-primary/10 p-2.5">
+                      <Icon className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-xl font-bold text-primary">{stat.value}</p>
+                      <p className="text-sm text-muted-foreground">{stat.label}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="bg-card py-16 md:py-24 reveal-up">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
@@ -225,7 +259,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-secondary">
+      <section className="bg-secondary py-16 md:py-24 reveal-up reveal-delay-1">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <Badge className="mb-4 bg-secondary/10 text-secondary border-secondary/20">Our Focus Areas</Badge>
@@ -253,7 +287,7 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="py-16 md:py-24 bg-card">
+      <section className="bg-card py-16 md:py-24 reveal-up reveal-delay-2">
         <div className="container mx-auto px-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-12 gap-4">
             <div>

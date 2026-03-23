@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -16,6 +16,8 @@ const navItems = [
   { name: 'Gallery', href: '/gallery' },
   { name: 'News', href: '/news' },
   { name: 'AI Assistant', href: '/content-assistant' },
+  { name: 'Apply', href: '/apply' },
+  { name: 'Admin', href: '/admin' },
 ];
 
 export function Header() {
